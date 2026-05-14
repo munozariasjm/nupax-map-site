@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import Graph from '../components/Graph';
+import { MODULES, MODULE_KEYS } from '../lib/modules';
+import { getCollection } from 'astro:content';
+import index from '../data/notes-index.json';
+
+const all = await getCollection('notes');
+const moduleCounts: Record<string, number> = {};
+for (const k of MODULE_KEYS) moduleCounts[k] = 0;
+for (const n of all) moduleCounts[n.data.module] = (moduleCounts[n.data.module] ?? 0) + 1;
+
+const totalNotes = all.length;
+const idx = index as Record<string, { backlinks: string[]; outgoing: string[] }>;
+const totalLinks = Object.values(idx).reduce((s, n) => s + (n.outgoing?.length ?? 0), 0);
+
+// Pick a few "most-linked" notes for a highlights row
+const topNotes = Object.entries(idx)
+  .map(([slug, info]: any) => ({
+    slug,
+    title: info.title,
+    module: info.module,
+    moduleLabel: info.moduleLabel,
+    color: info.color,
+    summary: info.summary,
+    degree: (info.outgoing?.length ?? 0) + (info.backlinks?.length ?? 0),
+  }))
+  .sort((a, b) => b.degree - a.degree)
+  .slice(0, 8);
+---
+
+<Base title="NuPAX Map · Study notes for the MIT nuclear & particle qual" current="home">
+  <main class="mx-auto max-w-[1400px] px-6 pb-24 pt-10 md:px-10">
+    <!-- Hero -->
+    <section class="grid items-center gap-8 lg:grid-cols-[1.05fr,1.4fr]">
+      <div class="max-w-xl">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-bg-border bg-bg-raised/60 px-3 py-1 text-xs text-ink-muted">
+          <span class="dot" style="background:#60a5fa;color:#60a5fa"></span>
+          MIT Laboratory for Nuclear Science
+        </div>
+        <h1 class="text-balance text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+          A study map for the <span class="text-accent-theory">NuPAX qual</span>.
+        </h1>
+        <p class="mt-5 text-pretty text-base text-ink-muted md:text-lg">
+          {totalNotes} interlinked notes across the five modules of MIT's nuclear &amp; particle
+          physics qualifying exam. A narrow slice of physics, hopefully a useful one.
+          Click a node to read; follow wikilinks to wander.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="/graph"
+            class="rounded-md bg-ink px-4 py-2 text-sm font-medium text-bg transition hover:bg-white"
+            >Open the full graph &rarr;</a
+          >
+          <a
+            href="#modules"
+            class="rounded-md border border-bg-border px-4 py-2 text-sm text-ink-muted transition hover:border-accent-theory hover:text-ink"
+            >Browse by module</a
+          >
+        </div>
+
+        <div class="mt-8 grid grid-cols-3 gap-4 border-t border-bg-border pt-6 text-sm">
+          <div>
+            <div class="text-2xl font-semibold tabular-nums text-ink">{totalNotes}</div>
+            <div class="text-xs text-ink-muted">notes</div>
+          </div>
+          <div>
+            <div class="text-2xl font-semibold tabular-nums text-ink">{totalLinks}</div>
+            <div class="text-xs text-ink-muted">wikilinks</div>
+          </div>
+          <div>
+            <div class="text-2xl font-semibold tabular-nums text-ink">5</div>
+            <div class="text-xs text-ink-muted">modules</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graph centerpiece -->
+      <div class="h-[480px] min-h-[420px] w-full md:h-[560px]">
+        <Graph client:only="react" variant="landing" />
+      </div>
+    </section>
+
+    <!-- Modules -->
+    <section id="modules" class="mt-24">
+      <h2 class="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
+        Five modules
+      </h2>
+      <p class="mb-8 max-w-2xl text-pretty text-ink-muted">
+        The exam covers five broad areas. Each card opens the corresponding region of the graph.
+      </p>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {MODULE_KEYS.map((key) => {
+          const m = MODULES[key];
+          return (
+            <a
+              href={`/graph#${key}`}
+              class="card group relative overflow-hidden p-5 transition hover:border-ink-muted"
+            >
+              <div
+                class="absolute inset-x-0 top-0 h-px"
+                style={`background:linear-gradient(90deg, transparent, ${m.color}, transparent)`}
+              ></div>
+              <div class="flex items-center gap-2.5">
+                <span class="dot" style={`background:${m.color};color:${m.color}`}></span>
+                <span class="text-sm font-medium text-ink">{m.label}</span>
+                <span class="ml-auto text-xs tabular-nums text-ink-dim">
+                  {moduleCounts[key]} notes
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-ink-muted">{m.blurb}</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Most linked -->
+    <section class="mt-20">
+      <h2 class="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
+        Hubs &middot; most-linked notes
+      </h2>
+      <p class="mb-8 max-w-2xl text-pretty text-ink-muted">
+        These notes sit at the center of the web. Good entry points if you want to start somewhere
+        connective.
+      </p>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {topNotes.map((n) => (
+          <a href={`/notes/${n.slug}`} class="card p-4 transition hover:border-ink-muted">
+            <div class="flex items-center gap-2 text-[10px] uppercase tracking-wider text-ink-dim">
+              <span class="dot" style={`background:${n.color};color:${n.color}`}></span>
+              {n.moduleLabel}
+            </div>
+            <div class="mt-1.5 line-clamp-2 text-sm font-medium text-ink">{n.title}</div>
+            <div class="mt-1 text-xs tabular-nums text-ink-dim">{n.degree} links</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <footer class="mt-24 border-t border-bg-border pt-6 text-xs text-ink-dim">
+      Built for next year's NuPAX cohort. Notes by Jose M. Munoz Arias (MIT, LNS).
+    </footer>
+  </main>
+</Base>

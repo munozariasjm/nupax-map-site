@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+
+<Base title="About · NuPAX Map" current="about">
+  <main class="mx-auto max-w-3xl px-6 py-14 md:px-10">
+    <h1 class="text-3xl font-semibold tracking-tight text-ink md:text-4xl">About this map</h1>
+    <p class="mt-4 text-pretty text-ink-muted">
+      NuPAX Map is a graph-driven publication of the personal Obsidian vault
+      one MIT Laboratory for Nuclear Science student kept while preparing for
+      the Nuclear and Particle Astrophysics qualifying exam. It exists so the
+      next year's cohort doesn't have to start from zero.
+    </p>
+
+    <!-- Disclaimer -->
+    <section id="disclaimer" class="mt-12">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">Disclaimer</h2>
+      <div class="card mt-3 space-y-3 p-5 text-sm leading-relaxed text-ink-muted">
+        <p>
+          <strong class="text-ink">These notes are study aids written by a single graduate student.</strong>
+          They were not peer-reviewed, professionally edited, or vetted by the
+          MIT physics department. They reflect one person's understanding at a
+          particular moment in time, and they almost certainly contain errors,
+          oversimplifications, and gaps.
+        </p>
+        <p>
+          <strong class="text-ink">Treat this map as a starting point, not a source.</strong>
+          Before citing a number, plot, or claim in any official context, verify
+          it against the relevant textbook, primary paper, or PDG entry. Cross-check
+          before you trust.
+        </p>
+        <p>
+          <strong class="text-ink">Embedded images and figures</strong> may be screenshots from
+          textbooks, talks, papers, or other educational material. They are
+          included here for educational use only and remain the property of
+          their original authors. If you are an author and would like an image
+          removed or correctly attributed, please get in touch.
+        </p>
+        <p>
+          <strong class="text-ink">No warranty.</strong> The site is provided as-is, with no
+          guarantee of accuracy, completeness, or suitability for any purpose,
+          including (especially) passing the qualifying exam.
+        </p>
+      </div>
+    </section>
+
+    <!-- Collaboration -->
+    <section id="contribute" class="mt-12">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
+        Contribute
+      </h2>
+      <div class="mt-3 space-y-4 text-sm leading-relaxed text-ink-muted">
+        <p class="text-base text-ink">
+          <strong>Corrections, additions, and rewrites are strongly encouraged.</strong>
+          The whole point of this project is that next year's cohort makes it
+          better than this year's left it.
+        </p>
+        <ol class="list-decimal space-y-2 pl-5">
+          <li>
+            Fork the <a class="text-ink underline decoration-dotted underline-offset-2 hover:text-accent-theory" href={SITE.vaultRepo} target="_blank" rel="noopener">notes repository</a>.
+          </li>
+          <li>
+            Make your edit in the relevant <code>.md</code> file. Keep the existing
+            style: concise, LaTeX-heavy, <code>[[wikilinks]]</code> between related
+            notes, no em-dashes, no marketing prose.
+          </li>
+          <li>
+            Open a pull request with a one-line summary of what you changed and
+            why. If you are fixing something, link the source you checked against
+            (textbook section, paper, PDG page).
+          </li>
+        </ol>
+        <p>
+          If you spot something wrong but don't want to file a PR, please open
+          an issue or email <a class="text-ink underline decoration-dotted underline-offset-2 hover:text-accent-theory" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+          Quick fixes are most welcome.
+        </p>
+        <p>
+          The site itself (Astro project, graph component, styling) lives in a
+          separate <a class="text-ink underline decoration-dotted underline-offset-2 hover:text-accent-theory" href={SITE.siteRepo} target="_blank" rel="noopener">site repository</a>.
+          PRs there are also welcome &mdash; especially if you want to improve search,
+          the graph layout, or accessibility.
+        </p>
+      </div>
+    </section>
+
+    <!-- Style -->
+    <section class="mt-12">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">House style</h2>
+      <div class="mt-3 space-y-3 text-sm leading-relaxed text-ink-muted">
+        <ul class="list-disc space-y-1 pl-5">
+          <li>Tight, expository prose. Aim for the level of a strong second-year physics PhD student.</li>
+          <li>Heavy LaTeX. Define symbols on first use.</li>
+          <li>Use <code>[[wikilinks]]</code> whenever you refer to a topic that has (or should have) its own note.</li>
+          <li>Each note ends, when relevant, with a short list of common exam gotchas.</li>
+          <li>No em-dashes, no AI filler, no padding.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Authors -->
+    <section class="mt-12">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">Authors</h2>
+      <p class="mt-3 text-sm text-ink-muted">
+        Initial notes by <strong class="text-ink">{SITE.author}</strong> ({SITE.authorAffiliation}).
+        Future contributors are listed in the <a class="text-ink underline decoration-dotted underline-offset-2 hover:text-accent-theory" href={SITE.vaultRepo} target="_blank" rel="noopener">repo</a>'s
+        commit history.
+      </p>
+    </section>
+
+    <!-- License -->
+    <section class="mt-12">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">License</h2>
+      <p class="mt-3 text-sm text-ink-muted">
+        Notes: <strong class="text-ink">CC BY-NC 4.0</strong> &mdash; share and adapt with attribution,
+        non-commercial. Site code: <strong class="text-ink">MIT</strong>.
+      </p>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,241 @@
+@import 'katex/dist/katex.min.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Theme tokens. Values are space-separated RGB triples so
+   Tailwind's <alpha-value> opacity syntax keeps working.
+   ============================================================ */
+:root {
+  color-scheme: dark;
+
+  --c-bg:         10 14 20;
+  --c-bg-raised:  15 20 25;
+  --c-bg-inset:    7 10 15;
+  --c-bg-border:  28 35 48;
+  --c-ink:       230 233 239;
+  --c-ink-muted: 154 164 178;
+  --c-ink-dim:   107 114 128;
+
+  --c-wikilink:        147 197 253;
+  --c-wikilink-hover:  191 219 254;
+
+  --halo-1: rgba(96, 165, 250, 0.08);
+  --halo-2: rgba(167, 139, 250, 0.05);
+}
+
+.light {
+  color-scheme: light;
+
+  --c-bg:        251 252 253;
+  --c-bg-raised: 255 255 255;
+  --c-bg-inset:  244 246 249;
+  --c-bg-border: 219 225 233;
+  --c-ink:        15  23  42;
+  --c-ink-muted:  71  85 105;
+  --c-ink-dim:   126 139 160;
+
+  --c-wikilink:        29  78 216;
+  --c-wikilink-hover:  37  99 235;
+
+  --halo-1: rgba(96, 165, 250, 0.16);
+  --halo-2: rgba(167, 139, 250, 0.12);
+}
+
+html, body {
+  background: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
+  font-family: 'Inter', system-ui, sans-serif;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, var(--halo-1), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, var(--halo-2), transparent 60%),
+    rgb(var(--c-bg));
+}
+
+/* --- Wikilinks --- */
+.wikilink {
+  color: rgb(var(--c-wikilink));
+  text-decoration: none;
+  border-bottom: 1px dashed rgb(var(--c-wikilink) / 0.4);
+  transition: border-color 120ms ease, color 120ms ease;
+}
+.wikilink:hover {
+  color: rgb(var(--c-wikilink-hover));
+  border-bottom-color: rgb(var(--c-wikilink-hover) / 0.85);
+}
+.wikilink--missing {
+  color: rgb(var(--c-ink-dim));
+  border-bottom-color: rgb(var(--c-ink-dim) / 0.35);
+  pointer-events: none;
+}
+
+img.vault-embed, .vault-embed img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgb(var(--c-bg-border));
+  margin: 1.25rem auto;
+  display: block;
+}
+
+/* --- Prose --- */
+.prose {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  max-width: 70ch;
+  color: rgb(var(--c-ink) / 0.86);
+}
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: rgb(var(--c-ink));
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+.prose h1 { font-size: 2rem; margin-top: 0; }
+.prose h2 {
+  font-size: 1.35rem;
+  margin-top: 2.25rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgb(var(--c-bg-border));
+}
+.prose h3 { font-size: 1.1rem; margin-top: 1.5rem; }
+.prose p { margin: 0.85rem 0; }
+.prose ul, .prose ol { margin: 0.85rem 0; padding-left: 1.3rem; }
+.prose li { margin: 0.2rem 0; }
+.prose strong { color: rgb(var(--c-ink)); }
+.prose a:not(.wikilink) {
+  color: rgb(var(--c-wikilink));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--c-wikilink) / 0.4);
+  text-underline-offset: 2px;
+}
+.prose code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: rgb(var(--c-bg-raised));
+  border: 1px solid rgb(var(--c-bg-border));
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.prose pre {
+  background: rgb(var(--c-bg-inset)) !important;
+  border: 1px solid rgb(var(--c-bg-border));
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+.prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.prose blockquote {
+  border-left: 2px solid rgb(var(--c-ink-dim));
+  color: rgb(var(--c-ink-muted));
+  padding-left: 1rem;
+  margin-left: 0;
+  font-style: italic;
+}
+.prose table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.95em;
+  font-family: 'Inter', sans-serif;
+}
+.prose th, .prose td {
+  border: 1px solid rgb(var(--c-bg-border));
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.prose th {
+  background: rgb(var(--c-bg-raised));
+  color: rgb(var(--c-ink));
+}
+
+/* Light mode: switch shiki tokens to a brighter scheme */
+.light .prose pre {
+  background: rgb(var(--c-bg-inset)) !important;
+}
+.light .prose pre code,
+.light .prose pre span {
+  color: #0f172a !important;
+  text-shadow: none !important;
+}
+.light .prose pre .token.keyword,
+.light .prose pre .token.tag { color: #b91c1c !important; }
+.light .prose pre .token.string { color: #047857 !important; }
+.light .prose pre .token.comment { color: #6b7280 !important; font-style: italic; }
+.light .prose pre .token.number { color: #b45309 !important; }
+
+.katex { color: rgb(var(--c-ink)); }
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-bg)); }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-bg-border));
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-ink-dim)); }
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.card {
+  background: rgb(var(--c-bg-raised) / 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(var(--c-bg-border));
+  border-radius: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--c-wikilink));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Disclaimer banner */
+.disclaimer {
+  border: 1px solid rgb(var(--c-bg-border));
+  background:
+    linear-gradient(
+      90deg,
+      rgb(251 191 36 / 0.06),
+      rgb(251 191 36 / 0.02)
+    ),
+    rgb(var(--c-bg-raised) / 0.6);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8rem;
+  color: rgb(var(--c-ink-muted));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.disclaimer strong { color: rgb(var(--c-ink)); font-weight: 600; }
+.disclaimer a {
+  color: rgb(var(--c-wikilink));
+  text-decoration: none;
+  border-bottom: 1px dashed rgb(var(--c-wikilink) / 0.5);
+}
+.disclaimer a:hover { border-bottom-color: rgb(var(--c-wikilink)); }

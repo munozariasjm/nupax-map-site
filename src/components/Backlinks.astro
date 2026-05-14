@@ -1,0 +1,40 @@
+---
+import index from '../data/notes-index.json';
+import { moduleOf } from '../lib/modules';
+
+const { slug } = Astro.props as { slug: string };
+const info = (index as Record<string, any>)[slug];
+const backlinks: string[] = info?.backlinks ?? [];
+const entries = backlinks
+  .map((s) => ({ slug: s, info: (index as Record<string, any>)[s] }))
+  .filter((e) => e.info);
+---
+
+{entries.length > 0 && (
+  <section class="mt-12 border-t border-bg-border pt-8">
+    <h2 class="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
+      Linked from &middot; {entries.length}
+    </h2>
+    <ul class="grid gap-2 sm:grid-cols-2">
+      {entries.map((e) => {
+        const m = moduleOf(e.info.module);
+        return (
+          <li>
+            <a
+              href={`/notes/${e.slug}`}
+              class="card flex items-start gap-3 px-3 py-2.5 transition hover:border-ink-muted"
+            >
+              <span class="dot mt-1.5" style={`background:${m.color};color:${m.color}`}></span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-medium text-ink">{e.info.title}</span>
+                {e.info.summary && (
+                  <span class="mt-0.5 line-clamp-2 block text-xs text-ink-muted">{e.info.summary}</span>
+                )}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}

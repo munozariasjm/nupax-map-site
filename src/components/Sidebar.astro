@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import { MODULES, MODULE_KEYS } from '../lib/modules';
+
+const { currentSlug } = Astro.props as { currentSlug?: string };
+
+const all = await getCollection('notes');
+const byModule = new Map<string, { slug: string; title: string }[]>();
+for (const k of MODULE_KEYS) byModule.set(k, []);
+for (const note of all) {
+  const arr = byModule.get(note.data.module) ?? [];
+  arr.push({ slug: note.data.slug, title: note.data.title });
+  byModule.set(note.data.module, arr);
+}
+for (const arr of byModule.values()) arr.sort((a, b) => a.title.localeCompare(b.title));
+---
+
+<aside class="hidden w-72 shrink-0 border-r border-bg-border bg-bg-raised/40 lg:block">
+  <div class="sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto px-4 py-5">
+    {MODULE_KEYS.map((key) => {
+      const meta = MODULES[key];
+      const notes = byModule.get(key) ?? [];
+      const isOpenByDefault = notes.some((n) => n.slug === currentSlug);
+      return (
+        <details class="group mb-1" open={isOpenByDefault}>
+          <summary class="flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-ink hover:bg-bg-raised">
+            <span class="dot" style={`background:${meta.color};color:${meta.color}`}></span>
+            <span class="flex-1">{meta.label}</span>
+            <span class="text-xs tabular-nums text-ink-dim">{notes.length}</span>
+            <svg class="h-3 w-3 text-ink-dim transition-transform group-open:rotate-90" viewBox="0 0 12 12" fill="none">
+              <path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </summary>
+          <ul class="mt-1 space-y-px pl-5">
+            {notes.map((n) => (
+              <li>
+                <a
+                  href={`/notes/${n.slug}`}
+                  class={`block truncate rounded px-2 py-1 text-xs transition hover:bg-bg-raised hover:text-ink ${n.slug === currentSlug ? 'bg-bg-raised text-ink' : 'text-ink-muted'}`}
+                  title={n.title}
+                >{n.title}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      );
+    })}
+  </div>
+</aside>

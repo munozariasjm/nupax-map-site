@@ -1,0 +1,33 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { SITE } from '../lib/site';
+const { current } = Astro.props as { current?: 'home' | 'graph' | 'note' | 'about' };
+---
+
+<header class="sticky top-0 z-40 border-b border-bg-border bg-bg/80 backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-[1400px] items-center gap-6 px-6">
+    <a href="/" class="group flex items-center gap-2.5">
+      <span class="relative inline-block">
+        <span class="absolute inset-0 rounded-full bg-accent-theory opacity-40 blur-md transition-opacity group-hover:opacity-70"></span>
+        <span class="relative inline-block h-2.5 w-2.5 rounded-full bg-accent-theory"></span>
+      </span>
+      <span class="font-semibold tracking-tight text-ink">NuPAX <span class="text-ink-muted font-normal">Map</span></span>
+    </a>
+
+    <nav class="ml-2 hidden gap-4 text-sm text-ink-muted md:flex">
+      <a href="/" class={`transition hover:text-ink ${current === 'home' ? 'text-ink' : ''}`}>Home</a>
+      <a href="/graph" class={`transition hover:text-ink ${current === 'graph' ? 'text-ink' : ''}`}>Graph</a>
+      <a href="/about" class={`transition hover:text-ink ${current === 'about' ? 'text-ink' : ''}`}>About</a>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2">
+      <a
+        href={SITE.siteRepo}
+        class="hidden rounded-md border border-bg-border bg-bg-raised/60 px-3 py-1.5 text-xs text-ink-muted transition hover:border-accent-theory hover:text-ink sm:inline-block"
+        target="_blank"
+        rel="noopener"
+      >Contribute on GitHub &rarr;</a>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import NoteLayout from '../../layouts/Note.astro';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({
+    params: { slug: note.data.slug },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<NoteLayout
+  title={note.data.title}
+  slug={note.data.slug}
+  module={note.data.module}
+  moduleLabel={note.data.moduleLabel}
+  summary={note.data.summary}
+>
+  <Content />
+</NoteLayout>

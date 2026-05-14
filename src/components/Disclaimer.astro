@@ -1,0 +1,31 @@
+---
+const { compact = false } = Astro.props as { compact?: boolean };
+---
+
+{compact ? (
+  <div class="disclaimer mb-6" role="note">
+    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <div>
+      <strong>Student notes</strong> &middot; not peer-reviewed &middot; verify against primary sources before citing
+      <span class="mx-1">&middot;</span>
+      <a href="/about">read more</a>
+    </div>
+  </div>
+) : (
+  <div class="disclaimer" role="note">
+    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <div>
+      <strong>These are personal study notes.</strong> Not peer-reviewed. Verify any number, figure, or claim against primary sources before citing.
+      Embedded images may be from external publications and are included for educational purposes only.
+      Corrections are encouraged &mdash; see <a href="/about#contribute">how to contribute</a>.
+    </div>
+  </div>
+)}

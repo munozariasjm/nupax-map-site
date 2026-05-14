@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.local
+.vercel/
+
+# Vault clone used by Vercel when no local vault is present.
+.vault/
+
+# Synced from the vault by scripts/sync-vault.mjs
+src/content/notes/
+src/data/graph.json
+src/data/notes-index.json
+public/vault-assets/

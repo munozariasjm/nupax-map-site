@@ -1,0 +1,42 @@
+---
+import Base from './Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Backlinks from '../components/Backlinks.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import { moduleOf } from '../lib/modules';
+
+const { title, slug, module: mod, moduleLabel, summary } = Astro.props as {
+  title: string;
+  slug: string;
+  module: string;
+  moduleLabel: string;
+  summary?: string;
+};
+const m = moduleOf(mod);
+---
+
+<Base title={`${title} · NuPAX Map`} description={summary} current="note">
+  <div class="mx-auto flex w-full max-w-[1400px]">
+    <Sidebar currentSlug={slug} />
+
+    <main class="min-w-0 flex-1 px-6 py-10 md:px-12">
+      <nav class="mb-6 flex items-center gap-2 text-xs text-ink-muted">
+        <a href="/" class="hover:text-ink">NuPAX Map</a>
+        <span>/</span>
+        <span class="flex items-center gap-1.5">
+          <span class="dot" style={`background:${m.color};color:${m.color}`}></span>
+          {moduleLabel}
+        </span>
+      </nav>
+
+      <Disclaimer compact />
+
+      <article class="prose">
+        <h1>{title}</h1>
+        <slot />
+      </article>
+
+      <Backlinks slug={slug} />
+    </main>
+  </div>
+</Base>
